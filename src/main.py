@@ -1,14 +1,6 @@
 import sys
 
-try:
-    import colorama
-except ImportError:
-    print('Please run "pip install colorama" first')
-    sys.exit()
-
-colorama.init()
-
-from src import utils, commands, tasks
+from src import commands, tasks, utils
 
 
 def run() -> None:

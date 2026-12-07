@@ -45,16 +45,14 @@ def run_shell_command(
 
 def pretty_print(
     text: str,
-    color: Optional[Literal["red", "green", "yellow"]] = None,
+    color: Literal["red", "green", "yellow"] | None = None,
     bold: bool = False,
     end: str = "\n",
 ) -> None:
-    color_sequences = {"red": Fore.RED, "green": Fore.GREEN, "yellow": Fore.YELLOW}
-    if color is not None:
-        text = color_sequences[color] + text + Style.RESET_ALL
-    if bold:
-        text = Style.BRIGHT + text + Style.RESET_ALL
-    print(text, end=end)
+    colors = {"red": "\x1b[31m", "green": "\x1b[32m", "yellow": "\x1b[33m"}
+    foreground = colors[color] if color is not None else ""
+    intensity = "\x1b[1m" if bold else ""
+    print(f"\x1b[0m{intensity}{foreground}{text}\x1b[0m", end=end, flush=True)
 
 
 def print_line() -> None:

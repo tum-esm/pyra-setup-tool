@@ -5,9 +5,7 @@ description = "manage your Pyra installations"
 authors = [
     { name = "Moritz Makowski", email = "moritz.makowski@tum.de" },
 ]
-dependencies = [
-    "colorama==0.4.6",
-]
+dependencies = []
 requires-python = ">=3.10,<3.16,!=3.11.*,!=3.12.*,!=3.13.*,!=3.14.*"
 readme = "README.md"
 license = { text = "GPL-3" }
@@ -45,7 +43,6 @@ exclude = ["tests/*"]
 
 [[tool.mypy.overrides]]
 module = [
-    "colorama.*",
     "deepdiff",
 ]
 ignore_missing_imports = true

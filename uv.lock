@@ -1381,9 +1381,6 @@ wheels = [
 name = "pyra-setup-tool"
 version = "5.0.0b3"
 source = { virtual = "." }
-dependencies = [
-    { name = "colorama" },
-]
 
 [package.optional-dependencies]
 dev = [
@@ -1401,7 +1398,6 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "colorama", specifier = "==0.4.6" },
     { name = "deepdiff", marker = "extra == 'dev'", specifier = ">=6.7.1" },
     { name = "mypy", marker = "extra == 'dev'", specifier = ">=1.8.0" },
     { name = "pyright", marker = "extra == 'dev'", specifier = ">=1.1.406" },
