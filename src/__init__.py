@@ -33,10 +33,6 @@ class Version:
             s += f"-{self.prerelease}"
         return s
 
-    def as_msi_artifact_str(self) -> str:
-        """Returns the version as a string, e.g. `1.2.3`"""
-        return self.as_str().replace("alpha.", "").replace("beta.", "")
-
     def __str__(self) -> str:
         return self.as_str()
 
@@ -48,7 +44,11 @@ class Version:
         return t
 
     def as_ui_installer_name(self) -> str:
-        return f"Pyra.UI_{self.as_msi_artifact_str()}_x64_en-US.msi"
+        msi_artifact_str = self.as_str().replace("alpha.", "").replace("beta.", "")
+        if (self.major == 4) or (self.tag in ["v5.0.0-beta.1", "v5.0.0-beta.2", "v5.0.0-beta.3"]):
+            return f"Pyra.UI_{msi_artifact_str}_x64_en-US.msi"
+        else:
+            return f"PYRA.UI_{msi_artifact_str}_x64_en-US.msi"
 
     def __eq__(self, other: object) -> bool:
         assert isinstance(other, Version)
