@@ -136,7 +136,10 @@ def _migrate_a_single_config_object(from_dict: Any, from_version: Version) -> tu
             del to_dict["error_email"]["sender_password"]
 
             # helios
-            if isinstance(to_dict["helios"], dict):
+            if to_dict.get("helios") is not None:
+                assert isinstance(to_dict["helios"], dict), (
+                    f"helios is not a dictionary, got {to_dict['helios']}"
+                )
                 to_dict["helios"]["min_seconds_between_state_changes"] = 180
                 to_dict["helios"]["edge_pixel_threshold"] = (
                     from_dict["helios"]["edge_detection_threshold"] * 100
@@ -149,7 +152,10 @@ def _migrate_a_single_config_object(from_dict: Any, from_version: Version) -> tu
                 to_dict["helios"]["save_current_image"] = False
 
             # upload
-            if to_dict.get("upload", None) is not None:
+            if to_dict.get("upload") is not None:
+                assert isinstance(to_dict["upload"], dict), (
+                    f"upload is not a dictionary, got {to_dict['upload']}"
+                )
                 del to_dict["upload"]["upload_ifgs"]
                 del to_dict["upload"]["src_directory_ifgs"]
                 del to_dict["upload"]["dst_directory_ifgs"]
@@ -265,7 +271,10 @@ def _migrate_a_single_config_object(from_dict: Any, from_version: Version) -> tu
                 "em27-connection-error": 300,
                 "lock-timeout-error": 300,
             }
-            if isinstance(to_dict["aemet_enclosure"], dict):
+            if isinstance(to_dict.get("aemet_enclosure"), dict):
+                assert isinstance(to_dict["aemet_enclosure"], dict), (
+                    f"aemet_enclosure is not a dictionary, got {to_dict['aemet_enclosure']}"
+                )
                 to_dict["aemet_enclosure"]["ups_ip"] = "10.10.0.7"
                 to_dict["aemet_enclosure"]["ups_port"] = 161
                 to_dict["aemet_enclosure"]["ups_username"] = ""
