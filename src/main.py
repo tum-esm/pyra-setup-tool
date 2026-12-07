@@ -59,6 +59,13 @@ def run() -> None:
                 ["help", "status", "install", "install-prerelease", "rollback", "remove", "exit"],
             )
 
+            if (
+                command in ("install", "install-prerelease", "rollback", "remove")
+                and tasks.check_environment.is_pyra_core_running()
+            ):
+                utils.pretty_print("PYRA core is running. Stop it before retrying.", color="red")
+                continue
+
             if command == "help":
                 # fmt: off
                 utils.pretty_print("status: check the installation status", bold=True)

@@ -26,6 +26,20 @@ def check_command_availability(command: str) -> None:
         raise e
 
 
+def is_pyra_core_running() -> bool:
+    """Return whether the PYRA CLI confirms that core is running."""
+    try:
+        output = utils.run_shell_command("pyra-cli core is-running")
+    except (AssertionError, OSError):
+        return False
+
+    running_message = "pyra-core is running"
+    return any(
+        line == running_message or line.startswith(f"{running_message} ")
+        for line in output.splitlines()
+    )
+
+
 def check_setup_tool_version() -> None:
     """Performs a `git pull` inside the setup tool directory to
     check if the setup tool is up to date.
