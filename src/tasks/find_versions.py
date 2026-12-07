@@ -29,7 +29,7 @@ def get_remote_versions(prerelease: bool = False) -> list[Version]:
 
     releases: list[Any] = json.loads(
         utils.run_shell_command(
-            f"curl --request GET "
+            f"curl --fail --request GET "
             + f'--url "https://api.github.com/repos/tum-esm/pyra/releases" '
             + f'--header "Accept: application/vnd.github+json" '
             + f'--header "X-GitHub-Api-Version: 2022-11-28"'

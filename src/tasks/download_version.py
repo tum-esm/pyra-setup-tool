@@ -10,7 +10,7 @@ def download_version(version: Version) -> None:
 
     # download codebase tarball and extract code
     utils.shell_utils.run_shell_command(
-        f"curl -L https://github.com/tum-esm/pyra/archive/refs/tags/"
+        f"curl --fail -L https://github.com/tum-esm/pyra/archive/refs/tags/"
         + f"{version.as_tag()}.tar.gz --output {version.as_tag()}.tar.gz "
         + f"&& tar -xzf {version.as_tag()}.tar.gz",
         cwd=pyra_dir,
@@ -19,7 +19,7 @@ def download_version(version: Version) -> None:
 
     # download ui installer
     utils.shell_utils.run_shell_command(
-        f'curl -L -O "https://github.com/tum-esm/pyra/releases/download'
+        f'curl --fail -L -O "https://github.com/tum-esm/pyra/releases/download'
         + f'/{version.as_tag()}/{version.as_ui_installer_name()}"',
         cwd=os.path.join(pyra_dir, "ui-installers"),
     )

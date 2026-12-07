@@ -48,6 +48,9 @@ def _uninstall_current_python_dependencies(pyra_dir: str, version: Version) -> N
             installed_packages.append(package_name)
     if "pip" in installed_packages:
         installed_packages.remove("pip")
+    if not installed_packages:
+        return
+
     utils.run_shell_command(
         f"pip uninstall -y {' '.join(installed_packages)}", cwd=code_dir, silent=False
     )
