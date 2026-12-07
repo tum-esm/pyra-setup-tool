@@ -14,6 +14,7 @@ def run() -> None:
     `remove`, `exit`"""
 
     try:
+        utils.shell_utils.enable_ansi(restore_on_exit=True)
         utils.print_line()
         utils.pretty_print("Welcome to the pyra-setup-tool! Instruction formatting: ")
         utils.pretty_print("  * checkpoints = green ", color="green")
