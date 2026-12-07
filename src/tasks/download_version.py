@@ -20,7 +20,7 @@ def download_version(version: Version) -> None:
     # download ui installer
     utils.shell_utils.run_shell_command(
         f'curl -L -O "https://github.com/tum-esm/pyra/releases/download'
-        + f"/{version.as_tag()}/{version.as_ui_installer_name()}",
+        + f'/{version.as_tag()}/{version.as_ui_installer_name()}"',
         cwd=os.path.join(pyra_dir, "ui-installers"),
     )
     utils.shell_utils.pretty_print("Downloaded UI", color="green")

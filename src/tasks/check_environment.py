@@ -3,11 +3,11 @@ from src import utils
 
 
 def check_python_version() -> None:
-    """Checks if the Python version is 3.10.x."""
+    """Checks if the Python version is supported."""
 
     python_version = sys.version.split(" ")[0]
-    assert python_version.startswith("3.10."), (
-        f"Please use Python 3.10.x (currently at {python_version})"
+    assert sys.version_info[:2] in ((3, 10), (3, 15)), (
+        f"Please use Python 3.10.x or 3.15.x (currently at {python_version})"
     )
 
     utils.pretty_print(f"Python version {python_version} is supported", color="green")

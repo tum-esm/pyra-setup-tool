@@ -2,26 +2,33 @@ name: "test"
 on: push
 jobs:
   test:
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        shell: bash
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ["3.10", "3.15"]
     steps:
-      # check-out repo and set-up python
       - name: Check out repository
         uses: actions/checkout@v4
-      - name: Set up Python 3.10.11
+      - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.10.11"
-          cache: "pip"
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
 
       - name: Install dependencies
         run: pip install ".[dev]"
 
+      - name: Create test directories
+        run: >-
+          python -c "import os;
+          os.makedirs(os.path.expanduser('~/Documents'), exist_ok=True);
+          os.makedirs(os.path.expanduser('~/Desktop'), exist_ok=True)"
+
       - name: Run Pytests
-        run: |
-          mkdir ~/Documents
-          mkdir ~/Desktop
-          pytest --verbose --cov=src tests
-          coverage report
+        run: python -m pytest --verbose --cov=src tests
+
+      - name: Report coverage
+        run: python -m coverage report
