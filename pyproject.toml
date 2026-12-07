@@ -1,10 +1,8 @@
 [project]
 name = "pyra-setup-tool"
-version = "5.0.0-beta.3"
-description = "manage your Pyra installations"
-authors = [
-    { name = "Moritz Makowski", email = "moritz.makowski@tum.de" },
-]
+version = "5.0.0"
+description = "Manage your PYRA installations"
+authors = [{ name = "Moritz Oliveira Makowski", email = "moritz.makowski@tum.de" }]
 dependencies = []
 requires-python = ">=3.10,<3.16,!=3.11.*,!=3.12.*,!=3.13.*,!=3.14.*"
 readme = "README.md"
@@ -42,9 +40,7 @@ ignore = ["E402", "E741"]
 exclude = ["tests/*"]
 
 [[tool.mypy.overrides]]
-module = [
-    "deepdiff",
-]
+module = ["deepdiff"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]
@@ -52,8 +48,4 @@ addopts = "--exitfirst --verbose --durations=0 --no-header"
 
 [tool.pyright]
 exclude = [".venv"]
-strict = [
-    "src",
-    "tests",
-    "run.py",
-]
+strict = ["src", "tests", "run.py"]
