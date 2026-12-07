@@ -96,6 +96,7 @@ def _migrate_a_single_config_object(from_dict: Any, from_version: Version) -> tu
             Version("v4.2.7"): Version("v5.0.0-beta.1"),
             Version("v5.0.0-beta.1"): Version("v5.0.0-beta.2"),
             Version("v5.0.0-beta.2"): Version("v5.0.0-beta.3"),
+            Version("v5.0.0-beta.3"): Version("v5.0.0"),
         }[from_version]
     except KeyError:
         raise Exception(f'Unknown version "{from_version.as_str()}"')
@@ -135,7 +136,7 @@ def _migrate_a_single_config_object(from_dict: Any, from_version: Version) -> tu
             del to_dict["error_email"]["sender_password"]
 
             # helios
-            if to_dict.get("helios", None) is not None:
+            if isinstance(to_dict["helios"], dict):
                 to_dict["helios"]["min_seconds_between_state_changes"] = 180
                 to_dict["helios"]["edge_pixel_threshold"] = (
                     from_dict["helios"]["edge_detection_threshold"] * 100
@@ -244,6 +245,35 @@ def _migrate_a_single_config_object(from_dict: Any, from_version: Version) -> tu
 
         if to_version == Version("v5.0.0-beta.3"):
             pass
+
+        if to_version == Version("v5.0.0"):
+            to_dict["error_email"]["exception_patience"] = {
+                "cover-did-not-open": 300,
+                "cover-did-not-close": 90,
+                "storage-error": 300,
+                "low-energy-error": 300,
+                "pyra-core-crashed": 300,
+                "tum-enclosure-plc-connection-error": 300,
+                "tum-enclosure-rain-detected-cover-not-closed": 0,
+                "tum-enclosure-plc-reset-failed": 300,
+                "tum-enclosure-plc-error": 300,
+                "aemet-enclosure-datalogger-error": 300,
+                "aemet-enclosure-averia-fault": 300,
+                "camtracker-configuration-error": 300,
+                "helios-camera-error": 300,
+                "opus-connection-error": 300,
+                "em27-connection-error": 300,
+                "lock-timeout-error": 300,
+            }
+            if isinstance(to_dict["aemet_enclosure"], dict):
+                to_dict["aemet_enclosure"]["ups_ip"] = "10.10.0.7"
+                to_dict["aemet_enclosure"]["ups_port"] = 161
+                to_dict["aemet_enclosure"]["ups_username"] = ""
+                to_dict["aemet_enclosure"]["ups_password"] = ""
+                to_dict["aemet_enclosure"]["ups_shutdown_charge_threshold"] = 40.0
+                to_dict["aemet_enclosure"]["ups_shutdown_time_threshold"] = 10.0
+                to_dict["aemet_enclosure"]["connect_to_ups"] = False
+                to_dict["aemet_enclosure"]["use_ups_shutdown_logic"] = False
 
         # add future migration rules here
 

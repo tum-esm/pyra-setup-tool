@@ -24,6 +24,7 @@ ALL_VERSIONS = [
     Version("5.0.0-beta.1"),
     Version("5.0.0-beta.2"),
     Version("5.0.0-beta.3"),
+    Version("5.0.0"),
 ]
 
 
