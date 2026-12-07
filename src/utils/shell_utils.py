@@ -1,5 +1,6 @@
 import atexit
 import os
+import shutil
 import subprocess
 import sys
 from os.path import dirname
@@ -81,7 +82,7 @@ def pretty_print(
 
 
 def print_line() -> None:
-    print("-" * os.get_terminal_size().columns)
+    print("-" * shutil.get_terminal_size().columns)
 
 
 def pretty_input(message: str, options: list[str]) -> str:
