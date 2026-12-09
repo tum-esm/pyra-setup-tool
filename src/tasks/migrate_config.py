@@ -253,6 +253,14 @@ def _migrate_a_single_config_object(from_dict: Any, from_version: Version) -> tu
             pass
 
         if to_version == Version("v5.0.0"):
+            if (
+                to_dict["measurement_triggers"]["min_sun_elevation"]
+                < to_dict["general"]["min_sun_elevation"]
+            ):
+                to_dict["measurement_triggers"]["min_sun_elevation"] = to_dict["general"][
+                    "min_sun_elevation"
+                ]
+
             to_dict["error_email"]["exception_patience"] = {
                 "cover-did-not-open": 300,
                 "cover-did-not-close": 90,
@@ -281,6 +289,9 @@ def _migrate_a_single_config_object(from_dict: Any, from_version: Version) -> tu
                 to_dict["aemet_enclosure"]["ups_password"] = ""
                 to_dict["aemet_enclosure"]["ups_shutdown_charge_threshold"] = 40.0
                 to_dict["aemet_enclosure"]["ups_shutdown_time_threshold"] = 10.0
+                to_dict["aemet_enclosure"]["ups_resume_charge_threshold"] = 60.0
+                to_dict["aemet_enclosure"]["ups_resume_time_threshold"] = 15.0
+                to_dict["aemet_enclosure"]["ups_threshold_metric"] = "charge"
                 to_dict["aemet_enclosure"]["connect_to_ups"] = False
                 to_dict["aemet_enclosure"]["use_ups_shutdown_logic"] = False
 

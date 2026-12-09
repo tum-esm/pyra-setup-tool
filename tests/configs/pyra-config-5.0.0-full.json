@@ -73,7 +73,7 @@
       "minute": 0,
       "second": 0
     },
-    "min_sun_elevation": 0,
+    "min_sun_elevation": 5,
     "shutdown_grace_period": 300
   },
   "tum_enclosure": {
@@ -86,20 +86,23 @@
     "datalogger_port": 80,
     "datalogger_username": "someone",
     "datalogger_password": "withapassword",
-    "controlled_by_user": false,
     "em27_power_plug_ip": "10.10.0.2",
     "em27_power_plug_port": 80,
     "em27_power_plug_username": "",
     "em27_power_plug_password": "",
-    "use_em27_power_plug": false,
     "ups_ip": "10.10.0.7",
     "ups_port": 161,
     "ups_username": "",
     "ups_password": "",
     "ups_shutdown_charge_threshold": 40.0,
     "ups_shutdown_time_threshold": 10.0,
+    "ups_resume_charge_threshold": 60.0,
+    "ups_resume_time_threshold": 15.0,
+    "ups_threshold_metric": "charge",
+    "use_em27_power_plug": false,
     "connect_to_ups": false,
-    "use_ups_shutdown_logic": false
+    "use_ups_shutdown_logic": false,
+    "controlled_by_user": false
   },
   "helios": {
     "camera_id": 0,
